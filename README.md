@@ -61,6 +61,16 @@ Before installing, please check the *Supported Models* table and see that your d
 4. Compile and install the module using with `make install`
 5. Ensure the module is installed using `dkms status`
 
+### Installing the Debian / Ubuntu package
+Each release has a `qnap8528-dkms` `.deb` that installs the module with DKMS, tested on Debian 12 and 13 and Ubuntu 24.04 and 26.04.
+
+1. Install the headers for your kernel (`linux-headers-amd64` on Debian, `linux-headers-generic` on Ubuntu, `proxmox-headers-$(uname -r)` on a Proxmox kernel)
+2. Download `qnap8528-dkms_<version>-1_all.deb` from the [releases page](https://github.com/0xGiddi/qnap8528/releases/latest)
+3. Install it with `apt install ./qnap8528-dkms_<version>-1_all.deb`; DKMS builds the module for each installed kernel
+4. Ensure the module is installed using `dkms status`
+
+To remove it, use `apt remove qnap8528-dkms`. To build the package yourself, run `packaging/debian/build.sh` (needs `build-essential`, `debhelper` and `dh-dkms`); the `.deb` is written to `dist/`. The version comes from `PACKAGE_VERSION` in `dkms.conf`.
+
 ### Installing on TrueNAS Scale 
 
 > **❗Important**: Updates to the TrueNAS OS will overwrite any changes made during the installation of this module, requiring the installation process to be repeated.
